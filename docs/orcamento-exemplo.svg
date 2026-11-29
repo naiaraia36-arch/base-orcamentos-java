@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 344" width="920" height="344" role="img" aria-labelledby="title"><title id="title">Orçamento de exemplo com total de 555 euros</title>
+<rect width="920" height="344" rx="20" fill="#101820"/>
+<path d="M0 66h920" stroke="#334554"/>
+<circle cx="29" cy="33" r="5" fill="#f19283"/><circle cx="47" cy="33" r="5" fill="#efc678"/><circle cx="65" cy="33" r="5" fill="#82c7ad"/>
+<text x="90" y="39" fill="#e6eef3" font-family="system-ui,sans-serif" font-size="19" font-weight="600">Orçamentos de Remodelação em Java</text>
+<text x="31" y="104" fill="#aebfcc" font-family="system-ui,sans-serif" font-size="16">Saída do terminal · Dados de exemplo</text>
+<text x="31" y="146" fill="#edf4f8" font-family="Consolas,monospace" font-size="20">Produtos no orçamento:</text>
+<text x="31" y="183" fill="#edf4f8" font-family="Consolas,monospace" font-size="20">- Tinta branca | Quantidade: 3 | Subtotal: € 75.0</text>
+<text x="31" y="220" fill="#edf4f8" font-family="Consolas,monospace" font-size="20">Subtotal de todos os produtos: € 75.0</text>
+<text x="31" y="257" fill="#edf4f8" font-family="Consolas,monospace" font-size="20">Resumo da Mão de Obra: 32 horas, valor total € 480.0</text>
+<text x="31" y="294" fill="#8ee6bb" font-family="Consolas,monospace" font-size="20" font-weight="bold">Valor total do orçamento: € 555.0</text>
+</svg>
