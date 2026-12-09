@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orça Obra | Orçamentador de Remodelação</title>
+<style>
+:root{color-scheme:light;--bg:#f4f3ed;--paper:#fffefa;--ink:#172a2a;--muted:#526563;--line:#d6dfd9;--green:#16483f;--lime:#e0efae;--round:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{background:#102e2a;color:white;padding:18px max(5vw,24px);display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:850;font-size:21px;letter-spacing:-.7px}.brand span{color:var(--lime)}.tag{font-size:12px;border:1px solid #6b8983;padding:4px 11px;border-radius:20px;color:#eefff6}
+main{width:min(1180px,92vw);margin:38px auto 60px}.hero{position:relative;overflow:hidden;padding:32px 32px 34px;border-radius:22px;margin-bottom:22px;background:#e6eee0;border:1px solid #cfddcd}.hero>div{position:relative;z-index:1}.plan{position:absolute;right:0;top:0;width:36%;height:100%;color:#638877;opacity:.65}.hero h1{max-width:76%}.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:800;color:#335e53}
+h1{font-size:clamp(35px,5vw,59px);letter-spacing:-.055em;line-height:1.04;margin:7px 0 10px}p{margin:0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:22px;align-items:start}
+section{padding:23px;background:var(--paper);border:1px solid var(--line);border-radius:var(--round);margin-bottom:18px}
+.top{display:flex;gap:10px;justify-content:space-between;align-items:start;margin-bottom:16px}
+h2{font-size:20px;letter-spacing:-.025em;margin:0 0 3px}.num{display:inline-grid;place-items:center;background:#e8f1e9;color:#16483f;border-radius:7px;width:26px;height:26px;font-size:12px;margin-right:8px}
+small,.fine{font-size:12px;color:var(--muted)}label{display:flex;flex-direction:column;gap:5px;font-weight:680;font-size:12px}
+input,select{width:100%;min-width:0;background:white;border:1px solid #bfcfc7;border-radius:8px;padding:9px;color:var(--ink);font:inherit;font-weight:450}
+input:focus,select:focus,button:focus-visible{outline:2px solid #337c65;outline-offset:2px}
+button{color:var(--green);background:#edf5ee;border:1px solid #cbded2;border-radius:8px;padding:9px 12px;font:inherit;font-weight:750;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.strong{background:var(--lime);border-color:var(--lime);color:#152d1a;width:100%}
+.row{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:12px;display:grid;grid-template-columns: minmax(0,1.4fr) minmax(0,1.05fr) minmax(65px,.52fr) minmax(87px,.7fr);gap:10px}.link{grid-column:span 2}.line-total{display:flex;align-items:end;justify-content:space-between;gap:7px;grid-column:span 2}.remove{font-size:12px;background:white;padding:6px 8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+aside{background:#153b35;color:white;border-radius:var(--round);padding:24px;position:sticky;top:18px}.receipt{display:flex;justify-content:space-between;gap:10px;padding:8px 0;color:#e3f2eb}aside p.fine,aside p,.receipt small{color:#d5e5de}.total-label{margin-top:13px;border-top:1px solid #5b7873;padding-top:13px}#total{font-weight:850;color:var(--lime);font-size:clamp(27px,4vw,36px);letter-spacing:-.045em;line-height:1.15;margin:5px 0 18px;font-variant-numeric:tabular-nums}
+#status{color:#ffe0a2}.hours{margin-top:11px}.example{white-space:nowrap}footer{margin-top:8px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static}.hero{padding:22px}.hero h1{max-width:100%}.plan{opacity:.17}}@media(max-width:490px){body{font-size:14px}main{margin-top:24px}section{padding:14px}.row{grid-template-columns:1fr 1fr}.grid3,.grid2{grid-template-columns:1fr}.top{flex-wrap:wrap}}
+@page{margin:12mm}@media print{body{background:white;font-size:12px}.hero{padding:10px 12px;margin:0 0 8px;background:white}h1{font-size:30px;margin:2px 0 5px}.hero h1{max-width:100%}.top{margin-bottom:5px}.row{padding:5px;margin-bottom:0}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.row{grid-template-columns:1.4fr 1.05fr .52fr .7fr}aside,section{padding:10px 12px}.receipt{padding:3px 0}.total-label{padding-top:5px;margin-top:3px}#total{font-size:26px;margin:3px 0}header,button,footer,#status,.tag,.plan{display:none!important}main{width:100%;margin:0}.layout{display:block}section,aside{break-inside:avoid}aside{color:#111;background:white;border:1px solid #999}aside p.fine,aside p,.receipt,.receipt small,#total{color:#111}input,select{border-color:transparent;padding:3px}input::placeholder{color:transparent}section{margin-bottom:8px}}
+.material-tools,.pagination,.dialog-actions{display:flex;align-items:center;gap:8px}.material-tools{margin-bottom:10px}.material-tools input{flex:1}.material-tools select{width:auto;max-width:45%}.badge{display:inline-block;font-size:12px;background:#edf3e6;color:#315d4d;padding:3px 9px;border-radius:20px;vertical-align:middle}.primary{background:var(--green);color:white}.table-box{border:1px solid var(--line);border-radius:11px;overflow:auto}.material-table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}.material-table th,.material-table td{padding:9px 10px;border-bottom:1px solid #e8eee8}.material-table th{color:#425d53;background:#eff3ea;font-size:11px}.material-table tr:last-child td{border-bottom:0}.material-table .number{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.material-table td:first-child{width:29%;font-weight:730;overflow-wrap:anywhere;min-width:120px}.material-table td:nth-child(2){color:var(--muted);min-width:80px}.edit{background:transparent;border:0;padding:4px 2px}.empty{text-align:center;padding:20px;color:var(--muted)}.pagination{justify-content:space-between;margin-top:8px;font-size:12px;color:var(--muted)}.pagination button{padding:5px 8px}.page-actions{display:flex;gap:6px;align-items:center}.print-table{display:none}
+dialog{max-width:min(500px,92vw);width:100%;border:1px solid var(--line);padding:22px;border-radius:var(--round);color:var(--ink)}dialog::backdrop{background:#102e2a99}dialog .grid2{margin:12px 0}.dialog-actions{justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.danger{margin-right:auto;background:#fff2ef;color:#902c22;border-color:#efcfca}#erro-item{color:#902c22}.table-note{display:none}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}.layout>div{min-width:0}}@media(max-width:750px){.table-note{display:block;margin:4px 0}}
+@media(max-width:490px){.pagination{align-items:flex-start;flex-direction:column}.material-tools{flex-wrap:wrap}.material-tools input{flex-basis:100%}.material-tools select{max-width:100%}}
+@media print{.screen-table,.material-tools,.pagination,.table-note,.materials .top small{display:none!important}.materials{break-inside:auto}.print-table{display:table}.print-table thead{display:table-header-group}.print-table tr{break-inside:avoid}.print-table td,.print-table th{padding:3px 5px}.screen-only{display:none!important}}
+header .header-actions{display:flex;align-items:center;gap:12px}
+#abrir-perfil{background:#e0efae;color:#183025;white-space:nowrap;border-color:#e0efae}
+.perfil-campos{display:grid;gap:10px;margin-top:12px}.info-perfil{margin-top:9px}
+#perfil-resumo{font-weight:750;color:#16483f;overflow-wrap:anywhere}
+#perfil-erro{color:#902c22}
+@media(max-width:600px){header .tag{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand">Orça<span>Obra</span></div><div class="header-actions"><div class="tag">Versão 04 · preços manuais</div><button type="button" id="abrir-perfil">Perfil da empresa</button></div></header>
+<main>
+<div class="hero">
+<svg class="plan" viewBox="0 0 420 185" aria-hidden="true" focusable="false" preserveAspectRatio="xMaxYMid slice">
+<defs><pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0V17" fill="none" stroke="#aec7b5" stroke-width="1"/></pattern></defs>
+<path d="M100 0H420V185H75Z" fill="url(#grid)"/>
+<g fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M170 125L268 69l113 44-97 56z" fill="#d5e6d1" stroke-width="2"/><path d="M170 125V79l99-55 112 44v45M170 79l114 45 97-56m-97 56v45M222 100l98-55m-85 83 48-27m-48 27v18m83-25v-15l29-17v15" stroke-width="2"/><path d="m151 134 132 51 115-67M151 128v13m247-29v13m-115 54v6" stroke-dasharray="4 4"/><path d="m183 77 84-46 97 38-79 45z" stroke-dasharray="4 3"/></g>
+<circle cx="268" cy="24" r="4" fill="#16483f"/><circle cx="381" cy="113" r="4" fill="#16483f"/>
+</svg><div><div class="eyebrow">Planeamento de obra</div><h1>Orçamento de remodelação</h1><p>Monte a lista de materiais e calcule a mão de obra num só lugar.</p></div></div>
+<div class="layout">
+<div>
+<section><div class="top"><div><h2><span class="num">01</span>Obra</h2><small>Identificação opcional para a proposta.</small></div><button type="button" class="example" id="example">Preencher exemplo</button></div><div class="grid2"><label>Nome da obra<input id="obra" placeholder="Ex.: Pintura da sala" maxlength="100"></label><label>Nome completo do cliente<input id="cliente" placeholder="Nome completo ou razão social" maxlength="100"></label></div><p class="fine info-perfil">Empresa no PDF: <span id="perfil-resumo" role="status"></span></p></section>
+<section class="materials"><div class="top"><div><h2><span class="num">02</span>Materiais <span id="item-count" class="badge">0 itens</span></h2><small>Uma linha por material. Abra o formulário apenas para adicionar ou editar.</small></div><button type="button" class="primary" id="add">+ Adicionar material</button></div>
+<div class="material-tools"><input id="buscar" type="search" aria-label="Procurar material ou loja" placeholder="Procurar material ou loja"><select id="filtro" aria-label="Filtrar por loja"><option value="">Todas as lojas</option></select></div>
+<p class="fine table-note">Deslize a tabela para ver todas as colunas.</p>
+<div class="table-box screen-table"><table class="material-table"><thead><tr><th scope="col">Material</th><th scope="col">Loja</th><th scope="col" class="number">Qtd.</th><th scope="col" class="number">Preço unit.</th><th scope="col" class="number">Subtotal</th><th scope="col"><span aria-hidden="true">Ações</span></th></tr></thead><tbody id="visiveis"></tbody></table><p id="vazio" class="empty">Adicione o primeiro material.</p></div>
+<nav class="pagination" aria-label="Páginas de materiais"><span id="intervalo" aria-live="polite"></span><div class="page-actions"><button type="button" id="anterior">← Anterior</button><span id="pagina"></span><button type="button" id="seguinte">Seguinte →</button></div></nav>
+<table class="material-table print-table"><thead><tr><th scope="col">Material</th><th scope="col">Loja</th><th scope="col" class="number">Qtd.</th><th scope="col" class="number">Preço unit.</th><th scope="col" class="number">Subtotal</th></tr></thead><tbody id="para-imprimir"></tbody></table>
+</section>
+
+<section><div class="top"><div><h2><span class="num">03</span>Mão de obra</h2><small>Use o número de dias efetivamente trabalhados.</small></div></div><div class="grid3">
+<label>Dias de trabalho<input type="number" step="1" min="0" max="1000" id="dias" value="0"></label>
+<label>Horas por dia<input type="number" step="1" min="0" max="24" id="horas" value="0"></label>
+<label>Valor por hora (€)<input inputmode="decimal" id="taxa" value="0" maxlength="9"></label>
+</div><p class="fine hours"><span id="hours">0</span> horas de trabalho no total</p></section>
+</div>
+<aside aria-label="Resumo do orçamento"><h2>Resumo do orçamento</h2><p class="fine" id="date"></p><p class="fine" id="total-items"></p><div class="receipt"><span>Materiais</span><strong id="material">—</strong></div><div class="receipt"><span>Mão de obra</span><strong id="labor">—</strong></div><p class="total-label">Total estimado</p><div id="total" aria-live="polite">—</div><button class="strong" id="print" type="button" disabled>Baixar orçamento em PDF</button><p class="fine" style="margin-top:10px">IVA e transporte não são calculados separadamente. Confira se já estão incluídos nos preços.</p><p id="status" role="status"></p></aside>
+</div>
+<footer class="fine">Os dados ficam nesta página até a fechar ou recarregar. Baixe o PDF se quiser conservar a proposta.</footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-titulo"><form id="form-item">
+<h2 id="modal-titulo">Adicionar material</h2><p class="fine">Os preços são preenchidos à mão. O link é opcional.</p>
+<div class="grid2"><label>Material<input name="nome" autofocus required maxlength="100" placeholder="Ex.: Cimento Secil 25 kg"></label><label>Loja<input name="loja" list="lojas" maxlength="60" placeholder="Ex.: Obramat"></label><label>Quantidade<input name="qtd" type="number" value="1" min="1" max="10000" step="1" required></label><label>Preço unitário (€)<input name="preco" inputmode="decimal" placeholder="0,00" maxlength="9" required></label></div>
+<datalist id="lojas"><option value="Leroy Merlin"><option value="Obramat"></datalist>
+<label>Link do produto<input name="url" type="url" placeholder="https://…" maxlength="500"></label>
+<p id="erro-item" role="status"></p><div class="dialog-actions"><button type="button" id="remover" class="danger">Remover</button><button type="button" id="cancelar">Cancelar</button><button type="submit" class="primary">Guardar material</button></div>
+</form></dialog>
+<dialog id="modal-perfil" aria-labelledby="perfil-titulo"><form id="form-perfil">
+<h2 id="perfil-titulo">Perfil da empresa</h2>
+<p class="fine">Preencha uma vez. Os dados guardados neste navegador aparecem nos próximos PDFs.</p>
+<div class="perfil-campos"><label>Nome da empresa ou do profissional<input name="nome" maxlength="100" placeholder="Ex.: Remodelações Exemplo" autofocus></label>
+<div class="grid2"><label>NIF / contribuinte (opcional)<input name="nif" maxlength="24" placeholder="Ex.: 123456789"></label><label>Telefone (opcional)<input name="telefone" type="tel" maxlength="33" placeholder="Ex.: +351 000 000 000"></label></div></div>
+<p class="fine" id="perfil-erro" role="status"></p><div class="dialog-actions"><button type="button" id="perfil-cancelar">Cancelar</button><button type="submit" class="primary">Guardar perfil</button></div>
+</form></dialog>
+<script src="/vendor/jspdf.umd.min.js"></script>
+<script src="/vendor/fontes-pdf.js"></script>
+<script src="/proposta-pdf.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+// Apenas o perfil é guardado neste navegador. O orçamento continua sendo um rascunho da aba.
+const chavePerfil='orcaobra.perfil-empresa.v1';
+const chavesPerfil=['nome','nif','telefone'];
+let perfil={nome:'',nif:'',telefone:''};
+function lerPerfil(){
+  try{
+    const p=JSON.parse(localStorage.getItem(chavePerfil)||'{}');
+    return Object.fromEntries(chavesPerfil.map(k=>[k,typeof p?.[k]==='string'?p[k]:'']));
+  }catch{return {nome:'',nif:'',telefone:''};}
+}
+function refletirPerfil(){
+  $('perfil-resumo').textContent=perfil.nome||(perfil.nif||perfil.telefone?'Perfil guardado':'Perfil não preenchido');
+}
+perfil=lerPerfil();refletirPerfil();
+const formPerfil=$('form-perfil');
+$('abrir-perfil').onclick=()=>{
+  perfil=lerPerfil();refletirPerfil();
+  for(const k of chavesPerfil) formPerfil.elements.namedItem(k).value=perfil[k];
+  $('perfil-erro').textContent='';$('modal-perfil').showModal();formPerfil.elements.namedItem('nome').focus();
+};
+$('perfil-cancelar').onclick=()=>$('modal-perfil').close();
+formPerfil.onsubmit=e=>{
+  e.preventDefault();
+  const dados=Object.fromEntries(chavesPerfil.map(k=>[k,formPerfil.elements.namedItem(k).value.trim()]));
+  try{
+    localStorage.setItem(chavePerfil,JSON.stringify(dados));
+    perfil=dados;refletirPerfil();$('modal-perfil').close();
+  }catch{
+    $('perfil-erro').textContent='Não consegui guardar o perfil. Confira se o navegador permite guardar dados deste aplicativo.';
+  }
+};
+window.addEventListener('storage',e=>{if(e.key===chavePerfil||e.key===null){perfil=lerPerfil();refletirPerfil();}});
+
+const euro = new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR'});
+const moneyOk = s => /^[0-9]{1,6}(?:[.,][0-9]{1,2})?$/.test(s);
+const normalizar = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const tamanho=8, lista=[];
+let pagina=0, editando=-1, resposta=null, versao=0, tempo;
+const form=$('form-item'), campo=k=>form.elements.namedItem(k);
+function linha(item,i,editar){
+  const tr=document.createElement('tr');
+  const valores=[item.nome,item.loja||'—',item.qtd,euro.format(Number(item.preco.replace(',','.'))),resposta?euro.format(resposta.subtotais[i]):'—'];
+  valores.forEach((v,j)=>{
+    const td=tr.insertCell();td.textContent=v;
+    if(j>=2) td.className='number';
+  });
+  if(editar){
+    const btn=document.createElement('button');btn.type='button';btn.className='edit';btn.textContent='Editar';
+    btn.setAttribute('aria-label','Editar '+item.nome);btn.onclick=()=>abrir(i);tr.insertCell().append(btn);
+  }
+  return tr;
+}
+function lojas(){
+  const estilo=$('filtro').value;
+  const opcoes=[...new Set(lista.map(i=>i.loja).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
+  $('filtro').replaceChildren(new Option('Todas as lojas',''),...opcoes.map(x=>new Option(x,x)));
+  if(opcoes.includes(estilo)) $('filtro').value=estilo;
+}
+function tabela(){
+  const busca=normalizar($('buscar').value),loja=$('filtro').value;
+  const resultados=lista.map((item,i)=>({item,i})).filter(({item})=>(!loja||loja===item.loja)&&normalizar(item.nome+' '+item.loja).includes(busca));
+  const paginas=Math.max(1,Math.ceil(resultados.length/tamanho));pagina=Math.min(pagina,paginas-1);
+  const pos=pagina*tamanho;
+  $('visiveis').replaceChildren(...resultados.slice(pos,pos+tamanho).map(({item,i})=>linha(item,i,true)));
+  $('para-imprimir').replaceChildren(...lista.map((item,i)=>linha(item,i,false)));
+  $('item-count').textContent=lista.length+(lista.length===1?' item':' itens');
+  $('total-items').textContent=lista.length===1?'Inclui 1 material':'Inclui '+lista.length+' materiais';
+  $('add').disabled=lista.length>=100;
+  $('vazio').hidden=resultados.length>0;
+  $('vazio').textContent=lista.length?'Nenhum material encontrado.':'Adicione o primeiro material.';
+  $('intervalo').textContent=resultados.length?'A mostrar '+(pos+1)+'–'+Math.min(pos+tamanho,resultados.length)+' de '+resultados.length+' materiais':'';
+  $('pagina').textContent=(pagina+1)+' / '+paginas;
+  $('anterior').disabled=pagina===0;$('seguinte').disabled=pagina+1===paginas;
+}
+function abrir(i){
+  editando=i;
+  const d=lista[i]||{nome:'',loja:'',qtd:1,preco:'',url:''};
+  for(const k of Object.keys(d)) campo(k).value=d[k];
+  $('modal-titulo').textContent=i<0?'Adicionar material':'Editar material';
+  $('remover').hidden=i<0;$('erro-item').textContent='';
+  $('modal').showModal();campo('nome').focus();
+}
+function mudou(){
+  resposta=null;tabela();atualizar();
+}
+form.onsubmit=e=>{
+  e.preventDefault();
+  const dados=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
+  if(!dados.nome||!moneyOk(dados.preco)||(dados.url&&!/^https?:\/\//i.test(dados.url))){
+    $('erro-item').textContent='Confira o nome, o preço (até duas casas decimais) e o link (http ou https).';return;
+  }
+  if(editando<0){
+    if(lista.length>=100) return;
+    lista.push(dados);$('buscar').value='';$('filtro').value='';pagina=Math.floor((lista.length-1)/tamanho);
+  } else lista[editando]=dados;
+  $('modal').close();lojas();mudou();
+};
+$('cancelar').onclick=()=>$('modal').close();
+$('remover').onclick=()=>{
+  if(editando<0||!confirm('Remover '+lista[editando].nome+' do orçamento?')) return;
+  lista.splice(editando,1);$('modal').close();lojas();mudou();
+};
+$('add').onclick=()=>abrir(-1);
+$('buscar').oninput=$('filtro').onchange=()=>{pagina=0;tabela();};
+$('anterior').onclick=()=>{pagina--;tabela();};
+$('seguinte').onclick=()=>{pagina++;tabela();};
+function invalidar(mensagem){
+  resposta=null;
+  for(const id of ['material','labor','total','hours']) $(id).textContent='—';
+  $('status').textContent=mensagem;tabela();
+}
+function atualizar(){
+  clearTimeout(tempo);$('print').disabled=true;
+  const atual=++versao;tempo=setTimeout(()=>calcular(atual),110);
+}
+async function calcular(atual){
+  const taxa=$('taxa').value.trim()||'0';
+  if(!$('dias').checkValidity()||!$('horas').checkValidity()||!moneyOk(taxa)){
+    invalidar('Confira os dias, horas e valor por hora.');return;
+  }
+  const dados=new URLSearchParams({linhas:Math.max(lista.length,1),dias:$('dias').value||0,horas:$('horas').value||0,taxa});
+  if(!lista.length){dados.set('qtd0','1');dados.set('preco0','0');}
+  lista.forEach((item,i)=>{for(const k of ['nome','loja','qtd','preco']) dados.set(k+i,item[k]);});
+  try{
+    const resp=await fetch('/api/calcular',{method:'POST',body:dados});
+    if(!resp.ok) throw Error();
+    const d=await resp.json();if(atual!==versao) return;
+    resposta=d;
+    $('material').textContent=euro.format(d.materiais);$('labor').textContent=euro.format(d.maoDeObra);
+    $('total').textContent=euro.format(d.total);$('hours').textContent=d.horas;
+    $('status').textContent='';$('print').disabled=false;tabela();
+  }catch{if(atual===versao) invalidar('Não consegui calcular. Confira se o programa Java ainda está aberto.');}
+}
+for(const id of ['dias','horas','taxa']) $(id).oninput=atualizar;
+const exemplo=[
+ ['Cimento Secil 25 kg','Leroy Merlin',10,'5,15'],['Argamassa flexível 25 kg','Obramat',5,'13,90'],
+ ['Cerâmica de parede','Leroy Merlin',14,'15,90'],['Pavimento antiderrapante','Obramat',6,'22,90'],
+ ['Rejunte cinza 5 kg','Leroy Merlin',2,'8,90'],['Silicone sanitário','Obramat',3,'6,80'],
+ ['Base de duche 120 × 80','Leroy Merlin',1,'159,00'],['Resguardo de duche','Obramat',1,'189,00'],
+ ['Lavatório','Leroy Merlin',1,'79,00'],['Torneira misturadora','Obramat',1,'44,90'],
+ ['Sifão para lavatório','Leroy Merlin',1,'11,90'],['Kit de fixação','Obramat',2,'4,95']];
+$('example').onclick=()=>{
+  const preenchido=lista.length||['obra','cliente'].some(id=>$(id).value.trim())||['dias','horas','taxa'].some(id=>Number($(id).value.replace(',','.'))!==0);
+  if(preenchido&&!confirm('Substituir o que você preencheu pelos dados fictícios do exemplo?')) return;
+  lista.splice(0,lista.length,...exemplo.map(([nome,loja,qtd,preco])=>({nome,loja,qtd,preco,url:''})));
+  $('obra').value='Remodelação da casa de banho';$('cliente').value='Cliente fictício';
+  $('dias').value=5;$('horas').value=8;$('taxa').value='25,00';
+  pagina=0;$('buscar').value='';$('filtro').value='';lojas();mudou();
+};
+$('print').onclick=()=>{
+  if($('print').disabled||!resposta) return;
+  try {
+    window.baixarProposta({
+      obra:$('obra').value.trim(),cliente:$('cliente').value.trim(),empresa:lerPerfil(),
+      data:$('date').textContent,itens:lista,calculo:resposta,dias:Number($('dias').value),
+      horas:Number($('horas').value),taxa:Number($('taxa').value.trim().replace(',','.'))
+    });
+    $('status').textContent='';
+  } catch {
+    $('status').textContent='Não consegui baixar o PDF. Confira se a cópia nova está aberta.';
+  }
+};
+$('date').textContent=new Intl.DateTimeFormat('pt-PT',{dateStyle:'long'}).format(new Date());
+tabela();atualizar();
+</script>
+</body></html>

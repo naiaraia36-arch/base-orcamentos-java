@@ -9,13 +9,13 @@ import java.util.List;
     private MaoDeObra maoDeObra;
 
     public Orcamento(List<ItemOrcamento> itens, MaoDeObra maoDeObra) {
-        this.itens = new ArrayList<>();
+        this.itens = new ArrayList<>(itens);
         this.maoDeObra = maoDeObra;
     }
 
    
      public void adicionarItem(Produto produto, int quantidade) {
-        itens.add(new ItemOrcamento(quantidade));
+        itens.add(new ItemOrcamento(produto, quantidade));
     }
       public double totalMateriais() {
         double total = 0;

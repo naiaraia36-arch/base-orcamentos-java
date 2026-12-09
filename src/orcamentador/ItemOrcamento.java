@@ -9,9 +9,6 @@ public class ItemOrcamento {
         this.quantidade = quantidade;
     }
 
-    ItemOrcamento(int quantidade) {
-    }
-
     public double subTotal() {
         return produto.getPreco() * quantidade;
     }
